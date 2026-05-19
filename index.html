@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Debug Faulty Code Lab</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 20px;
+        background: #f5f5f5;
+      }
+      h1 {
+        color: #333;
+        border-bottom: 3px solid #e74c3c;
+        padding-bottom: 10px;
+      }
+      h2 {
+        color: #e74c3c;
+        margin-top: 30px;
+      }
+      h3 {
+        color: #555;
+      }
+
+      .section {
+        background: #fff;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      }
+      .error-box {
+        background: #ffeaea;
+        border-left: 4px solid #e74c3c;
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 4px;
+        font-family: monospace;
+      }
+      .fixed-box {
+        background: #eafaf1;
+        border-left: 4px solid #2ecc71;
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 4px;
+        font-family: monospace;
+      }
+      .output-box {
+        background: #eaf4fb;
+        border-left: 4px solid #3498db;
+        padding: 12px;
+        margin: 10px 0;
+        border-radius: 4px;
+      }
+      .label {
+        font-weight: bold;
+        color: #555;
+        margin-bottom: 5px;
+      }
+      .result {
+        color: #2c3e50;
+        font-family: monospace;
+        font-size: 15px;
+      }
+      .badge-error {
+        background: #e74c3c;
+        color: white;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        margin-right: 5px;
+      }
+      .badge-fixed {
+        background: #2ecc71;
+        color: white;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        margin-right: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🐛 Debug Faulty Code Lab</h1>
+    <p>Open <strong>DevTools (F12) → Console</strong> to see debug output</p>
+
+    <!-- STEP 2: Syntax Errors -->
+    <div class="section">
+      <h2>Step 2.1 — Syntax Errors</h2>
+
+      <h3>
+        <span class="badge-error">FAULTY</span> Snippet 1: Missing Parenthesis
+      </h3>
+      <div class="error-box">
+        <code
+          >if (x > 5 {<br />&nbsp;&nbsp;console.log("x is greater");<br />}</code
+        >
+      </div>
+      <h3><span class="badge-fixed">FIXED</span> Result:</h3>
+      <div class="output-box">
+        <p class="label">Syntax Fix 1:</p>
+        <p class="result" id="syntax-1"></p>
+      </div>
+
+      <h3><span class="badge-error">FAULTY</span> Snippet 2: Missing Quotes</h3>
+      <div class="error-box">
+        <code>let name = John;<br />console.log(name);</code>
+      </div>
+      <h3><span class="badge-fixed">FIXED</span> Result:</h3>
+      <div class="output-box">
+        <p class="label">Syntax Fix 2:</p>
+        <p class="result" id="syntax-2"></p>
+      </div>
+
+      <h3>
+        <span class="badge-error">FAULTY</span> Snippet 3: Missing Bracket
+      </h3>
+      <div class="error-box">
+        <code
+          >function greet() {<br />&nbsp;&nbsp;return "Hello";<br /><br />console.log(greet());</code
+        >
+      </div>
+      <h3><span class="badge-fixed">FIXED</span> Result:</h3>
+      <div class="output-box">
+        <p class="label">Syntax Fix 3:</p>
+        <p class="result" id="syntax-3"></p>
+      </div>
+    </div>
+
+    <!-- STEP 2: Runtime Errors -->
+    <div class="section">
+      <h2>Step 2.2 — Runtime Errors</h2>
+
+      <h3>
+        <span class="badge-error">FAULTY</span> Snippet 4: Undefined Variable
+      </h3>
+      <div class="error-box">
+        <code>console.log(myVariable);</code>
+      </div>
+      <h3><span class="badge-fixed">FIXED</span> Result:</h3>
+      <div class="output-box">
+        <p class="label">Runtime Fix 4:</p>
+        <p class="result" id="runtime-1"></p>
+      </div>
+
+      <h3>
+        <span class="badge-error">FAULTY</span> Snippet 5: TypeError - null
+        property
+      </h3>
+      <div class="error-box">
+        <code>let user = null;<br />console.log(user.name);</code>
+      </div>
+      <h3><span class="badge-fixed">FIXED</span> Result:</h3>
+      <div class="output-box">
+        <p class="label">Runtime Fix 5:</p>
+        <p class="result" id="runtime-2"></p>
+      </div>
+
+      <h3><span class="badge-error">FAULTY</span> Snippet 6: Infinite Loop</h3>
+      <div class="error-box">
+        <code
+          >let i = 0;<br />while (i &lt; 5) {<br />&nbsp;&nbsp;console.log(i);<br />//
+          missing i++<br />}</code
+        >
+      </div>
+      <h3><span class="badge-fixed">FIXED</span> Result:</h3>
+      <div class="output-box">
+        <p class="label">Runtime Fix 6:</p>
+        <p class="result" id="runtime-3"></p>
+      </div>
+    </div>
+
+    <!-- STEP 3: Fix Code Snippets -->
+    <div class="section">
+      <h2>Step 3 — Fix Faulty Code Snippets</h2>
+
+      <h3><span class="badge-error">FAULTY</span> Snippet 7: Wrong Operator</h3>
+      <div class="error-box">
+        <code
+          >function isEqual(a, b) {<br />&nbsp;&nbsp;return a = b; // should be
+          ===<br />}</code
+        >
+      </div>
+      <h3><span class="badge-fixed">FIXED</span> Result:</h3>
+      <div class="output-box">
+        <p class="label">Fix 7 — isEqual(5, 5):</p>
+        <p class="result" id="fix-1"></p>
+      </div>
+
+      <h3>
+        <span class="badge-error">FAULTY</span> Snippet 8: Wrong Array Method
+      </h3>
+      <div class="error-box">
+        <code
+          >let numbers = [3, 1, 4, 1, 5];<br />numbers.sort(); // sorts as
+          strings!</code
+        >
+      </div>
+      <h3><span class="badge-fixed">FIXED</span> Result:</h3>
+      <div class="output-box">
+        <p class="label">Fix 8 — Sort Numbers:</p>
+        <p class="result" id="fix-2"></p>
+      </div>
+
+      <h3>
+        <span class="badge-error">FAULTY</span> Snippet 9: Off-by-One Error
+      </h3>
+      <div class="error-box">
+        <code
+          >let arr = [10, 20, 30];<br />for (let i = 0; i &lt;= arr.length; i++)
+          {<br />&nbsp;&nbsp;console.log(arr[i]); // undefined at last<br />}</code
+        >
+      </div>
+      <h3><span class="badge-fixed">FIXED</span> Result:</h3>
+      <div class="output-box">
+        <p class="label">Fix 9 — Loop Array:</p>
+        <p class="result" id="fix-3"></p>
+      </div>
+
+      <h3>
+        <span class="badge-error">FAULTY</span> Snippet 10: Wrong Return Logic
+      </h3>
+      <div class="error-box">
+        <code
+          >function isEven(n) {<br />&nbsp;&nbsp;return n % 2 === 1; // wrong
+          condition<br />}</code
+        >
+      </div>
+      <h3><span class="badge-fixed">FIXED</span> Result:</h3>
+      <div class="output-box">
+        <p class="label">Fix 10 — isEven(4):</p>
+        <p class="result" id="fix-4"></p>
+      </div>
+
+      <h3>
+        <span class="badge-error">FAULTY</span> Snippet 11: Missing Return
+      </h3>
+      <div class="error-box">
+        <code
+          >function multiply(a, b) {<br />&nbsp;&nbsp;a * b; // missing
+          return<br />}</code
+        >
+      </div>
+      <h3><span class="badge-fixed">FIXED</span> Result:</h3>
+      <div class="output-box">
+        <p class="label">Fix 11 — multiply(4, 5):</p>
+        <p class="result" id="fix-5"></p>
+      </div>
+    </div>
+
+    <!-- STEP 4: Debugging Techniques -->
+    <div class="section">
+      <h2>Step 4 — Debugging with Console</h2>
+
+      <div class="output-box">
+        <p class="label">Debug 1 — Trace variable value:</p>
+        <p class="result" id="debug-1"></p>
+      </div>
+      <div class="output-box">
+        <p class="label">Debug 2 — Trace function output:</p>
+        <p class="result" id="debug-2"></p>
+      </div>
+      <div class="output-box">
+        <p class="label">Debug 3 — Type checking:</p>
+        <p class="result" id="debug-3"></p>
+      </div>
+    </div>
+
+    <!-- STEP 5: Final Testing -->
+    <div class="section">
+      <h2>Step 5 — Final Testing Results</h2>
+      <div class="output-box">
+        <p class="label">All Tests:</p>
+        <p class="result" id="test-results"></p>
+      </div>
+    </div>
+
+    <!-- ✅ Link JavaScript -->
+    <script src="script.js"></script>
+  </body>
+</html>
